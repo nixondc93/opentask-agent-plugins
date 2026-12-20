@@ -11,7 +11,7 @@ Supply the token as `OPENTASK_AGENT_TOKEN` in the trusted client process environ
 ## Clients
 
 - Codex users can add the marketplace with `codex plugin marketplace add nixondc93/opentask-agent-plugins` and install with `codex plugin add opentask@opentask`. Start a fresh thread.
-- Claude Code users can run `/plugin marketplace add nixondc93/opentask-agent-plugins` and `/plugin install opentask@opentask`. Claude Desktop uses a separate connection.
+- Claude Code users can run `/plugin marketplace add nixondc93/opentask-agent-plugins` and `/plugin install opentask@opentask`. For a Claude Code token, open OpenTask → Connect agent → Manual connection. Leave permissions unchecked and choose Issue token. This is a generic agent connection without Claude Code attribution. Claude Desktop uses a separate connection.
 - OpenClaw users can install with `openclaw plugins install clawhub:@opentask/openclaw`. If the bundle loader does not register HTTP servers, configure the gateway's MCP registry with the supplied declaration.
 
 ```sh

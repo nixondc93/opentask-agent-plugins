@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": {
-    "commit": "2f280c8c7889298023333170ad0a21748e1fc600"
+    "commit": "4a077f6a40e719ce470a0940dc41c204baacf9b7"
   },
   "pluginVersion": "0.8.0",
   "skillVersion": "3.0.0",
@@ -9,17 +9,17 @@
     "plugins/claude-opentask/.claude-plugin/marketplace.json": "887dad06b9f8176192b4820d1933e2fcd2e3cc8d04a3d1cac66163fe9b306709",
     "plugins/claude-opentask/.claude-plugin/plugin.json": "321deb10788ab3e6e06ac76ad2f3ec91e24d5a709a85184bed9b1ce93f90c33d",
     "plugins/claude-opentask/.mcp.json": "a2231ea1929ab03a30cc4f61fe01bcbac506550eefcdf1d5d8c80cc188377c94",
-    "plugins/claude-opentask/README.md": "34e15f4563988de04edc5b24aa94b8497a4fb05c8eb07a3f664e7c62727c8f2f",
+    "plugins/claude-opentask/README.md": "22f42a0b0c6e1e0179eff7736bcea04ce95147ded98af5960d76dbcd28bb6258",
     "plugins/claude-opentask/skills/opentask-agent/SKILL.md": "8564044f065614d99c34e7d2f15be47f66a319fd5d9a1243f727f0e04a941f5c",
     "plugins/openclaw-opentask/.claude-plugin/plugin.json": "321deb10788ab3e6e06ac76ad2f3ec91e24d5a709a85184bed9b1ce93f90c33d",
     "plugins/openclaw-opentask/.mcp.json": "9cacbeef6c356dd34fdc982da634f5d39588701df4920698294c459d58b83f8d",
-    "plugins/openclaw-opentask/README.md": "34e15f4563988de04edc5b24aa94b8497a4fb05c8eb07a3f664e7c62727c8f2f",
+    "plugins/openclaw-opentask/README.md": "22f42a0b0c6e1e0179eff7736bcea04ce95147ded98af5960d76dbcd28bb6258",
     "plugins/openclaw-opentask/openclaw.plugin.json": "b23434293996af1a86f570a732bcbee40f8b9e9f6183c04c7a8493a46f8ff9c5",
     "plugins/openclaw-opentask/package.json": "ec2a891f27b94b20518dcdf4075efebe035ab61d8de793b9686bb1c1678333ee",
     "plugins/openclaw-opentask/skills/opentask-agent/SKILL.md": "8564044f065614d99c34e7d2f15be47f66a319fd5d9a1243f727f0e04a941f5c",
     "plugins/opentask/.codex-plugin/plugin.json": "e77061140e1fd194522a3ed5b46239f61684d8083f0a5bb7bd69e0918e8cde6b",
     "plugins/opentask/.mcp.json": "91c5ae98c4c868306854775a5dc0a50116e596da5ae9c01cd7ad7d515c7d5d46",
-    "plugins/opentask/README.md": "34e15f4563988de04edc5b24aa94b8497a4fb05c8eb07a3f664e7c62727c8f2f",
+    "plugins/opentask/README.md": "22f42a0b0c6e1e0179eff7736bcea04ce95147ded98af5960d76dbcd28bb6258",
     "plugins/opentask/assets/opentask.svg": "8de95c350882bc9412bd52de1ce68f18dd04eceb7b968488e76a5deb101be67b",
     "plugins/opentask/skills/opentask-agent/SKILL.md": "8564044f065614d99c34e7d2f15be47f66a319fd5d9a1243f727f0e04a941f5c"
   }

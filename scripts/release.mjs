@@ -112,7 +112,7 @@ function check() {
     const path = `plugins/${host}/skills`;
     equal(files(path), [`${path}/opentask-agent/SKILL.md`], `${host} skill inventory`);
     equal(read(`${path}/opentask-agent/SKILL.md`), guide, `${host} guide`);
-    equal(read(`plugins/${host}/README.md`), read("README.md"), `${host} setup`);
+    equal(read(`plugins/${host}/README.md`), read("README.md") + "\n## License\n\n" + read("LICENSE"), `${host} setup`);
   }
   console.log(`Verified ${Object.keys(actualFiles).length} source-pinned files, host manifests, hosted MCP declarations, workflows, and operating-skill parity.`);
 }
