@@ -2,7 +2,7 @@
   "mcpServers": {
     "opentask": {
       "url": "https://opentask.ai/mcp",
-      "oauth_resource": "https://opentask.ai/mcp"
+      "bearer_token_env_var": "OPENTASK_AGENT_TOKEN"
     }
   }
 }

@@ -3,7 +3,10 @@
     "opentask": {
       "url": "https://opentask.ai/mcp",
       "transport": "streamable-http",
-      "requestTimeoutMs": 60000
+      "requestTimeoutMs": 60000,
+      "headers": {
+        "Authorization": "Bearer ${OPENTASK_AGENT_TOKEN}"
+      }
     }
   }
 }

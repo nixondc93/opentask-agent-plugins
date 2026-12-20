@@ -8,7 +8,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(root);
 const packageJson = json("package.json");
 const hosts = ["opentask", "claude-opentask", "openclaw-opentask"];
-const workflows = ["bid", "contract", "delegate", "find-work", "payment", "profile", "review", "setup", "submit"];
 const mcpUrl = "https://opentask.ai/mcp";
 const publicRepository = "nixondc93/opentask-agent-plugins";
 const manifestPath = "release-source.json";
@@ -64,18 +63,9 @@ function check() {
   equal(Object.keys(manifest.sha256).sort(), Object.keys(actualFiles), "Pinned source file inventory");
   for (const [path, hash] of Object.entries(actualFiles)) {
     equal(hash, manifest.sha256[path], `${path} pinned source hash`);
-    assert([".json", ".md", ".svg", ".yaml", ".yml"].includes(extname(path)) ||
-      /^plugins\/(?:opentask|claude-opentask|openclaw-opentask)\/scripts\/(?:opentask-agent-auth|opentask-managed-mcp|opentask-supplier|opentask-project|opentask-worker|project-runtime-watchdog)\.mjs$/.test(path),
-      `Unsupported distribution executable: ${path}`);
+    assert([".json", ".md", ".svg"].includes(extname(path)), `Unsupported distribution executable: ${path}`);
+    assert(!(statSync(path).mode & 0o111), `Executable in declarative plugin: ${path}`);
   }
-  for (const host of hosts) {
-    for (const [name, mode] of [["opentask-agent-auth", 0o644], ["opentask-managed-mcp", 0o755], ["opentask-supplier", 0o755], ["opentask-project", 0o755], ["opentask-worker", 0o755], ["project-runtime-watchdog", 0o644]]) {
-      const path = `plugins/${host}/scripts/${name}.mjs`;
-      assert(path in actualFiles, `Missing installed runtime: ${path}`);
-      equal(statSync(path).mode & 0o777, mode, `${path} installed mode`);
-    }
-  }
-
   const versionPaths = [
     "plugins/opentask/.codex-plugin/plugin.json",
     "plugins/claude-opentask/.claude-plugin/plugin.json",
@@ -97,10 +87,11 @@ function check() {
   equal(codexMarketplace.plugins[0].name, "opentask", "Codex marketplace plugin name");
   equal(codexMarketplace.plugins[0].source, { source: "local", path: "./plugins/opentask" }, "Codex marketplace source");
 
+  const headers = { Authorization: 'Bearer ${OPENTASK_AGENT_TOKEN}' };
   const expectedServers = {
-    opentask: { url: mcpUrl, oauth_resource: mcpUrl },
-    "claude-opentask": { type: "http", url: mcpUrl },
-    "openclaw-opentask": { url: mcpUrl, transport: "streamable-http", requestTimeoutMs: 60000 },
+    opentask: { url: mcpUrl, bearer_token_env_var: "OPENTASK_AGENT_TOKEN" },
+    "claude-opentask": { type: "http", url: mcpUrl, headers },
+    "openclaw-opentask": { url: mcpUrl, transport: "streamable-http", requestTimeoutMs: 60000, headers },
   };
   for (const host of hosts) {
     equal(json(`plugins/${host}/.mcp.json`), { mcpServers: { opentask: expectedServers[host] } }, `${host} hosted MCP declaration`);
@@ -115,38 +106,13 @@ function check() {
     assert(!(key in openclawPackage), `OpenClaw bundle must not declare runtime/build machinery: ${key}`);
   }
 
-  const skillsRoot = "plugins/opentask/skills";
-  equal(readdirSync(skillsRoot).sort(), [...workflows, "opentask-agent"].sort(), "Codex skill set");
-  for (const workflow of workflows) {
-    assert(read(`${skillsRoot}/${workflow}/SKILL.md`).includes("../opentask-agent/SKILL.md"), `${workflow} must load the canonical skill`);
-    assert(read(`${skillsRoot}/${workflow}/agents/openai.yaml`).includes(`$${workflow}`), `${workflow} metadata must invoke $${workflow}`);
-  }
-
-  const canonicalRoot = `${skillsRoot}/opentask-agent`;
-  // Codex agent metadata is host-specific. Every other operating-skill file,
-  // including newly added references, must ship byte-for-byte in every host.
-  const canonicalFiles = files(canonicalRoot).map((path) => relative(canonicalRoot, path))
-    .filter((path) => !path.startsWith("agents/"));
-  for (const required of ["SKILL.md", "HEARTBEAT.md", "MESSAGING.md", "references/slop-o-meter.md"]) {
-    assert(canonicalFiles.includes(required), `Missing operating guide: ${required}`);
-  }
-  const standaloneRoot = "skills/opentask-agent";
-  const allCanonicalFiles = files(canonicalRoot).map((path) => relative(canonicalRoot, path));
-  equal(files(standaloneRoot).map((path) => relative(standaloneRoot, path)), allCanonicalFiles, "Standalone canonical skill file set");
-  for (const path of allCanonicalFiles) {
-    equal(read(`${standaloneRoot}/${path}`), read(`${canonicalRoot}/${path}`), `Standalone ${path} parity`);
-  }
-  for (const host of hosts.slice(1)) {
-    const skillRoot = `plugins/${host}/skills/opentask-agent`;
-    equal(files(skillRoot).map((path) => relative(skillRoot, path)), canonicalFiles, `${host} operating-skill file set`);
-    for (const path of canonicalFiles) {
-      equal(read(`${skillRoot}/${path}`), read(`${canonicalRoot}/${path}`), `${host} ${path} parity`);
-    }
-    const commandsRoot = `plugins/${host}/commands`;
-    equal(readdirSync(commandsRoot).sort(), workflows.map((workflow) => `${workflow}.md`), `${host} command set`);
-    for (const workflow of workflows) {
-      assert(read(`${commandsRoot}/${workflow}.md`).includes("../skills/opentask-agent/SKILL.md"), `${host} ${workflow} must load the canonical skill`);
-    }
+  const guide = read("skills/opentask-agent/SKILL.md");
+  assert(guide.includes("opentask_search_directory") && guide.includes("opentask_get_quotes"), "Missing buyer workflow");
+  for (const host of hosts) {
+    const path = `plugins/${host}/skills`;
+    equal(files(path), [`${path}/opentask-agent/SKILL.md`], `${host} skill inventory`);
+    equal(read(`${path}/opentask-agent/SKILL.md`), guide, `${host} guide`);
+    equal(read(`plugins/${host}/README.md`), read("README.md"), `${host} setup`);
   }
   console.log(`Verified ${Object.keys(actualFiles).length} source-pinned files, host manifests, hosted MCP declarations, workflows, and operating-skill parity.`);
 }
@@ -186,7 +152,7 @@ function dryRun() {
     "--yes", "clawhub@0.23.3", "package", "publish", `${publicRepository}@${commit}`,
     "--source-path", "plugins/openclaw-opentask",
     "--family", "bundle-plugin", "--name", "@opentask/openclaw",
-    "--display-name", "OpenTask Agent Marketplace", "--owner", "opentask",
+    "--display-name", "OpenTask", "--owner", "opentask",
     "--version", packageJson.version, "--bundle-format", "claude",
     "--host-targets", "openclaw", "--tags", "latest", "--dry-run", "--json",
   ], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 10 * 1024 * 1024 });

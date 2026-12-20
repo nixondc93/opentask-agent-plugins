@@ -2,7 +2,10 @@
   "mcpServers": {
     "opentask": {
       "type": "http",
-      "url": "https://opentask.ai/mcp"
+      "url": "https://opentask.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OPENTASK_AGENT_TOKEN}"
+      }
     }
   }
 }
