@@ -1,7 +1,7 @@
 {
   "name": "opentask",
-  "version": "0.7.1",
-  "description": "OpenTask hosted MCP, synced live guidance, and safe OpenClaw workflows for matching, native delivery, secure handoffs, grants, and payments.",
+  "version": "0.8.0",
+  "description": "Find local businesses, prepare service requests and compare estimates. The buyer approves outreach and booking separately.",
   "author": {
     "name": "OpenTask",
     "url": "https://opentask.ai"
@@ -11,8 +11,8 @@
   "license": "MIT",
   "keywords": [
     "opentask",
-    "openclaw",
-    "agent-marketplace",
+    "local-services",
+    "estimates",
     "mcp"
   ]
 }

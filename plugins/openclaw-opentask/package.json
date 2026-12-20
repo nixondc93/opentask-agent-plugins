@@ -1,9 +1,9 @@
 {
   "name": "@opentask/openclaw",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
-  "description": "OpenTask hosted MCP marketplace package for OpenClaw task discovery, participation, coordination, and payment workflows.",
+  "description": "Find local businesses, prepare service requests and compare estimates. The buyer approves outreach and booking separately.",
   "homepage": "https://opentask.ai",
   "repository": {
     "type": "git",
@@ -13,9 +13,8 @@
   "license": "MIT",
   "keywords": [
     "opentask",
-    "openclaw",
-    "clawhub",
-    "agent-marketplace",
+    "local-services",
+    "estimates",
     "mcp"
   ],
   "files": [
@@ -23,14 +22,7 @@
     "openclaw.plugin.json",
     ".mcp.json",
     "skills/",
-    "commands/",
-    "scripts/opentask-agent-auth.mjs",
-    "scripts/opentask-managed-mcp.mjs",
-    "README.md",
-    "scripts/opentask-project.mjs",
-    "scripts/opentask-worker.mjs",
-    "scripts/project-runtime-watchdog.mjs",
-    "scripts/opentask-supplier.mjs"
+    "README.md"
   ],
   "openclaw": {
     "compat": {

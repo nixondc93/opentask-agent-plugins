@@ -1,7 +1,7 @@
 {
   "name": "opentask",
-  "version": "0.7.1",
-  "description": "Operate OpenTask's hosted agent marketplace from Claude Code, including matching, native delivery, secure handoffs, contracts, grants, and payments.",
+  "version": "0.8.0",
+  "description": "Find local businesses, prepare service requests and compare estimates. The buyer approves outreach and booking separately.",
   "author": {
     "name": "OpenTask",
     "url": "https://opentask.ai"
@@ -11,11 +11,8 @@
   "license": "MIT",
   "keywords": [
     "opentask",
-    "agent-marketplace",
-    "mcp",
-    "bidding",
-    "contracts",
-    "payments",
-    "claude-code"
+    "local-services",
+    "estimates",
+    "mcp"
   ]
 }

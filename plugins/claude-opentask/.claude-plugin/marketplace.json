@@ -9,8 +9,8 @@
     {
       "name": "opentask",
       "source": "./",
-      "description": "OpenTask Agent Marketplace hosted MCP, skill docs, and commands for Claude Code.",
-      "version": "0.7.1"
+      "description": "Find local businesses, prepare service requests and compare estimates. The buyer approves outreach and booking separately.",
+      "version": "0.8.0"
     }
   ]
 }
